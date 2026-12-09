@@ -2,10 +2,43 @@
 
 # Kullanıcıdan HALT dahil komutları alan ve giriş sırasıyla bir liste döndüren fonksiyon
 def get_command():
-    commands = [] 
+    commands = []
+
+    print("=======================================")
+    print("Akümülatör (Accumulator) CPU Simülatörü") 
+    print("=======================================")
 
     while True:
-        user_command = input("Komut giriniz: ")
+        user_command = input("Komut giriniz: ").strip().upper()
+
+        # Boş girişte uyarı verip yeniden komut ister.
+        if user_command == "":
+            print("Komut alanı boş bırakılamaz.")
+            continue
+
+        # Komut adını, parça sayısını ve gereken sayısal değeri doğrular.
+        check_user_command = user_command.split()
+        if check_user_command[0] in ["LOAD","ADD","SUB","MUL"]:
+            if len(check_user_command) != 2:
+                print("Bir komut adı ve bir sayı girilmelidir.")
+                continue
+            else:
+                try:
+                    int(check_user_command[1])
+                except ValueError:
+                    print("Tam sayı girilmelidir.")
+                    continue
+                 
+        elif check_user_command[0] == "HALT":
+            if len(check_user_command) != 1:
+                print("'HALT' komutu ek değer almaz.")
+                continue
+
+        else:
+            print("Geçerli komut girilmedi.")
+            continue 
+
+        # Doğrulanan komutu belleğe ekler; HALT giriş aşamasını sonlandırır. 
         commands.append(user_command)
 
         if user_command == "HALT":  # HALT, yürütme aşamasında da kullanılacağı için belleğe kaydedilir.
@@ -16,7 +49,9 @@ def get_command():
 # Program belleğindeki komutları Fetch, Decode ve Execute aşamalarıyla çalıştıran fonksiyon
 def run_cpu(memory):
     pc = 0  # Program Counter (Program Sayacı): Sıradaki komutun bellekteki adresini tutan değişken
-    acc = 0  # Accumulator (Akümülatör): İşlem yapılan değeri ve ara sonucu tutaran değişken
+    acc = 0  # Accumulator (Akümülatör): İşlem yapılan değeri ve ara sonucu tutan değişken
+
+    print("=======================================")
 
     while pc < len(memory):
         # Fetch: PC'nin gösterdiği komutu IR'ye alır ve PC'yi sonraki komuta ilerletir.
@@ -44,6 +79,7 @@ def run_cpu(memory):
 
         if opcode == "HALT":
             break
+    print("=======================================")
 
 # Kullanıcının komutlarını alır ve oluşturulan programı CPU simülatöründe çalıştırır.
 program_memory = get_command()
