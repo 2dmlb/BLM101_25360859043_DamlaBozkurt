@@ -40,10 +40,10 @@ def run_cpu(memory):
             elif opcode == "MUL":
                 acc *= operand
 
-        else:  # opcode == "HALT"
-            break
-
         print("PC:", pc, "| Akümülatör:", acc)
+
+        if opcode == "HALT":
+            break
 
 # Kullanıcının komutlarını alır ve oluşturulan programı CPU simülatöründe çalıştırır.
 program_memory = get_command()
